@@ -1,0 +1,36 @@
+metric,paper,replication,verdict
+"bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=1",exponent >= 1,"tail exponent 1.173, max ratio 0.0636",reproduced
+"bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=1",exponent >= 1,"tail exponent 1.132, max ratio 0.146",reproduced
+"bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=1",exponent >= 1,"tail exponent 1.257, max ratio 0.197",reproduced
+"fitted exponent of Delta pi_M (Theorem 2.10), nu=1, T<=40",1,-6.481,not reproduced
+"fitted exponent of Delta pi_M (Theorem 2.10), nu=1, long T",1,1.173,partially reproduced
+"fitted exponent of sup_x proportion difference (Theorem 2.12), nu=1, T<=40",1,0.764,partially reproduced
+"fitted exponent of sup_x proportion difference (Theorem 2.12), nu=1, long T",1,1.132,partially reproduced
+"fitted exponent of wealth difference (Theorem 2.13), nu=1, T<=40",1,-3.382,not reproduced
+"fitted exponent of wealth difference (Theorem 2.13), nu=1, long T",1,1.257,partially reproduced
+"bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=0.5",exponent >= 0.5,"tail exponent 0.955, max ratio 0.122",reproduced
+"bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=0.5",exponent >= 0.5,"tail exponent 0.954, max ratio 0.255",reproduced
+"bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=0.5",exponent >= 0.5,"tail exponent 0.924, max ratio 0.189",reproduced
+"fitted exponent of Delta pi_M (Theorem 2.10), nu=0.5, T<=40",0.5,0.717,partially reproduced
+"fitted exponent of Delta pi_M (Theorem 2.10), nu=0.5, long T",0.5,0.955,not reproduced
+"fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.5, T<=40",0.5,0.432,partially reproduced
+"fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.5, long T",0.5,0.954,not reproduced
+"fitted exponent of wealth difference (Theorem 2.13), nu=0.5, T<=40",0.5,-1.832,not reproduced
+"fitted exponent of wealth difference (Theorem 2.13), nu=0.5, long T",0.5,0.924,not reproduced
+"bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=0.25",exponent >= 0.25,"tail exponent 0.559, max ratio 0.056",reproduced
+"bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=0.25",exponent >= 0.25,"tail exponent 0.556, max ratio 0.0808",reproduced
+"bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=0.25",exponent >= 0.25,"tail exponent 0.500, max ratio 0.102",reproduced
+"fitted exponent of Delta pi_M (Theorem 2.10), nu=0.25, T<=40",0.25,0.383,not reproduced
+"fitted exponent of Delta pi_M (Theorem 2.10), nu=0.25, long T",0.25,0.559,not reproduced
+"fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.25, T<=40",0.25,0.311,partially reproduced
+"fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.25, long T",0.25,0.556,not reproduced
+"fitted exponent of wealth difference (Theorem 2.13), nu=0.25, T<=40",0.25,-2.135,not reproduced
+"fitted exponent of wealth difference (Theorem 2.13), nu=0.25, long T",0.25,0.5,not reproduced
+"Delta pi_M -> 0, nu=1",-> 0,"0.0158 at T=2, 3.06e-06 at the longest T",reproduced
+"Delta pi_M -> 0, nu=0.5",-> 0,"0.119 at T=2, 4.14e-05 at the longest T",reproduced
+"Delta pi_M -> 0, nu=0.25",-> 0,"0.0554 at T=2, 0.000607 at the longest T",reproduced
+"Delta pi_M -> 0, nu=1 (literal eps)",-> 0,"0.299 at T=2, 5.48e-05 at the longest T",reproduced
+Delta pi_M below the explicit bound of the proof of Theorem 2.10,all cases,70/70,reproduced
+"RRA_1(x) - (1-p) exponent, nu=1 (Proposition 2.9)",1,1.0,reproduced
+"RRA_1(x) - (1-p) exponent, nu=0.5 (Proposition 2.9)",0.5,0.5,reproduced
+"RRA_1(x) - (1-p) exponent, nu=0.25 (Proposition 2.9)",0.25,0.247,reproduced

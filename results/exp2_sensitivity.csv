@@ -1,0 +1,16 @@
+drift,mpr_scale,investor,nu,sharp_exponent_of_R_T,slope_main_horizons,long_horizon_tail_slope
+saturated,1,nu=0.5,0.5,0.95512752,0.76462079,0.95479164
+saturated,1,nu=0.25,0.25,0.56319132,0.40971842,0.55909981
+saturated,1,nu=1 (literal eps),1,1,1,1
+cubic,1,nu=0.5,0.5,0.94803599,0.7595458,0.94769966
+cubic,1,nu=0.25,0.25,0.55881832,0.40687173,0.55473166
+cubic,1,nu=1 (literal eps),1,1,1,1
+none,1,nu=0.5,0.5,0.97092,0.77588947,0.97058481
+none,1,nu=0.25,0.25,0.57308217,0.41614556,0.5689808
+none,1,nu=1 (literal eps),1,1,1,1
+saturated,0.3,nu=0.5,0.5,0.52291041,0.42114407,0.5223773
+saturated,0.3,nu=0.25,0.25,0.26681159,0.19502027,0.26115896
+saturated,0.3,nu=1 (literal eps),1,1,1,1
+saturated,0.1,nu=0.5,0.5,0.50435784,0.40701572,0.50393033
+saturated,0.1,nu=0.25,0.25,0.25324486,0.1853062,0.24814518
+saturated,0.1,nu=1 (literal eps),1,1,1,1

@@ -56,6 +56,75 @@ The CRRA errors stay below 1% of the portfolio. The flow formula for `grad_y H` 
 central differences. Files: `exp1_grid.csv`, `exp1_errors.csv`, `exp1_gradient.csv`,
 `exp1_wealth.csv`; figure `exp1_feedback.png`.
 
+## Convergence-rate estimation for myopic-portfolio turnpikes in a nonlinear stochastic factor model (Theorem 2.10, Theorem 2.12, Theorem 2.13)
+
+**Setup.** Model (2.1) with one stock and one factor: `b(y) = 0.5 (0.1 - y) - 0.05 y^3 / (1 + y^2)`,
+`a = 0.3`, `r(y) = 0.02 + 0.05 tanh(y)`, `theta(y) = 0.3 - 0.5 y`, stock volatility 0.2,
+`x = 1`, `y = 0.1`. Benchmark CRRA `p = -1`; general investors with
+`I_1(z) = z^(q-1) + eps z^alpha`, `eps = 0.5`, for `nu = 0.5, 0.25`, and
+`I_1(z) = z^(q-1) + eps / (1 + z)` for `nu = 1`; the form `z^(q-1) + eps` is an extra case
+("literal eps"). Horizons 2 to 40 with 500,000 antithetic paths and step 0.02; horizons 60 to
+600 by sampling under the measure `Q_T^(1+alpha)` with 40,000 paths and Feynman-Kac moments.
+The supremum of Theorem 2.13 is attained at `t = T` (the discounted wealth gap is a
+submartingale) and is computed as `E[H_T |X^1_T - X^2_T|]`; wealth processes driven by the
+feedback functions are simulated up to `T = 40` with 100,000 paths as a check.
+
+| Metric | Paper | Replication | Verdict |
+|---|---|---|---|
+| bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=1 | exponent >= 1 | tail exponent 1.173, max ratio 0.0636 | reproduced |
+| bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=1 | exponent >= 1 | tail exponent 1.132, max ratio 0.146 | reproduced |
+| bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=1 | exponent >= 1 | tail exponent 1.257, max ratio 0.197 | reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=1, T<=40 | 1 | -6.481 | not reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=1, long T | 1 | 1.173 | partially reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=1, T<=40 | 1 | 0.764 | partially reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=1, long T | 1 | 1.132 | partially reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=1, T<=40 | 1 | -3.382 | not reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=1, long T | 1 | 1.257 | partially reproduced |
+| bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=0.5 | exponent >= 0.5 | tail exponent 0.955, max ratio 0.122 | reproduced |
+| bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=0.5 | exponent >= 0.5 | tail exponent 0.954, max ratio 0.255 | reproduced |
+| bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=0.5 | exponent >= 0.5 | tail exponent 0.924, max ratio 0.189 | reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=0.5, T<=40 | 0.5 | 0.717 | partially reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=0.5, long T | 0.5 | 0.955 | not reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.5, T<=40 | 0.5 | 0.432 | partially reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.5, long T | 0.5 | 0.954 | not reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=0.5, T<=40 | 0.5 | -1.832 | not reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=0.5, long T | 0.5 | 0.924 | not reproduced |
+| bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=0.25 | exponent >= 0.25 | tail exponent 0.559, max ratio 0.056 | reproduced |
+| bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=0.25 | exponent >= 0.25 | tail exponent 0.556, max ratio 0.0808 | reproduced |
+| bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=0.25 | exponent >= 0.25 | tail exponent 0.500, max ratio 0.102 | reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=0.25, T<=40 | 0.25 | 0.383 | not reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=0.25, long T | 0.25 | 0.559 | not reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.25, T<=40 | 0.25 | 0.311 | partially reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.25, long T | 0.25 | 0.556 | not reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=0.25, T<=40 | 0.25 | -2.135 | not reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=0.25, long T | 0.25 | 0.5 | not reproduced |
+| Delta pi_M -> 0, nu=1 | -> 0 | 0.0158 at T=2, 3.06e-06 at the longest T | reproduced |
+| Delta pi_M -> 0, nu=0.5 | -> 0 | 0.119 at T=2, 4.14e-05 at the longest T | reproduced |
+| Delta pi_M -> 0, nu=0.25 | -> 0 | 0.0554 at T=2, 0.000607 at the longest T | reproduced |
+| Delta pi_M -> 0, nu=1 (literal eps) | -> 0 | 0.299 at T=2, 5.48e-05 at the longest T | reproduced |
+| Delta pi_M below the explicit bound of the proof of Theorem 2.10 | all cases | 70/70 | reproduced |
+| RRA_1(x) - (1-p) exponent, nu=1 (Proposition 2.9) | 1 | 1.0 | reproduced |
+| RRA_1(x) - (1-p) exponent, nu=0.5 (Proposition 2.9) | 0.5 | 0.5 | reproduced |
+| RRA_1(x) - (1-p) exponent, nu=0.25 (Proposition 2.9) | 0.25 | 0.247 | reproduced |
+
+* **Model-specific exponent.** At long horizons the fitted exponents approach the exponent of
+  the bounding term (`sharp_exponent_of_R_T` in `exp2_rates.csv`: 0.955 for `nu = 0.5`, 0.563
+  for `nu = 0.25`), which lies above `nu`. When `theta` is scaled by 0.1, so that `H_T` is less
+  random, that exponent falls to 0.504 and 0.253, close to `nu` (`exp2_sensitivity.csv`).
+* **Drift.** Replacing the saturated drift with the cubic drift `-0.05 y^3` changes the
+  long-horizon exponents by less than 0.01 (`exp2_sensitivity.csv`).
+* **Short horizons.** The `nu = 1` myopic difference changes sign near `T = 5`, and the wealth
+  differences of the utilities with `nu = 1, 0.5, 0.25` still increase with `T` up to `T = 40`,
+  so slopes fitted over `T <= 40` are not rates there.
+* **Wealth simulation.** The wealth gaps from simulating the feedback strategies agree with the
+  direct computation from the optimal terminal wealth within 2.5%, except for the constant-`eps`
+  utility at `T = 40` (0.309 against 0.277; `exp2_wealth_processes.csv`).
+* **Assumption T2.** `B_T` falls with `T`. Plain Monte Carlo under `P` agrees with the
+  Feynman-Kac value within 1.1% up to `T = 20` but is 6% below it at `T = 40`, because `H_T`
+  is heavy-tailed (`exp2_bond.csv`).
+* Files: `exp2_rra.csv`, `exp2_bond.csv`, `exp2_differences.csv`, `exp2_long_horizons.csv`,
+  `exp2_terminal_wealth_gap.csv`, `exp2_wealth_processes.csv`, `exp2_rates.csv`,
+  `exp2_sensitivity.csv`; figure `exp2_rates.png`.
 
 ## Convergence-rate estimation for excess hedging demands in a quadratic term structure model (Theorem 2.15 / Propositions 3.9-3.12)
 
@@ -76,30 +145,39 @@ The Riccati system is integrated to `tau = 200`.
 | bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=1 | exponent >= 1 | tail exponent 0.970, max ratio 0.0354 | reproduced |
 | bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=1 | exponent >= 1 | tail exponent 0.980, max ratio 0.307 | reproduced |
 | bound: sup_x \|Delta pi_H\| / x (Theorem 2.17) = O(B_T^nu), nu=1 | exponent >= 1 | tail exponent 0.924, max ratio 0.276 | reproduced |
+| bound: sup_x \|Delta pi\| / x (Corollary 2.18) = O(B_T^nu), nu=1 | exponent >= 1 | tail exponent 0.947, max ratio 2.53 | reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=1, T<=50 | 1 | 1.903 | not reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=1, long T | 1 | 0.97 | reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=1, T<=50 | 1 | -0.814 | not reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=1, long T | 1 | 0.98 | reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=1, T<=50 | 1 | 0.509 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=1, long T | 1 | 0.924 | reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=1, T<=50 | 1 | 0.375 | not reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=1, long T | 1 | 0.947 | reproduced |
 | bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.00852 | reproduced |
 | bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.131 | reproduced |
 | bound: sup_x \|Delta pi_H\| / x (Theorem 2.17) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.0204 | reproduced |
+| bound: sup_x \|Delta pi\| / x (Corollary 2.18) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.329 | reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=0.5, T<=50 | 0.5 | 0.504 | reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=0.5, long T | 0.5 | 0.621 | partially reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=0.5, T<=50 | 0.5 | 0.521 | reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=0.5, long T | 0.5 | 0.621 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.5, T<=50 | 0.5 | 0.334 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.5, long T | 0.5 | 0.621 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.5, T<=50 | 0.5 | 0.351 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.5, long T | 0.5 | 0.621 | partially reproduced |
 | bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.333, max ratio 0.00204 | reproduced |
 | bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.333, max ratio 0.0582 | reproduced |
 | bound: sup_x \|Delta pi_H\| / x (Theorem 2.17) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.330, max ratio 0.00307 | reproduced |
+| bound: sup_x \|Delta pi\| / x (Corollary 2.18) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.330, max ratio 0.0894 | reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=0.25, T<=50 | 0.25 | 0.263 | reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=0.25, long T | 0.25 | 0.333 | partially reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=0.25, T<=50 | 0.25 | 0.253 | reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=0.25, long T | 0.25 | 0.333 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.25, T<=50 | 0.25 | 0.219 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.25, long T | 0.25 | 0.33 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.25, T<=50 | 0.25 | 0.21 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.25, long T | 0.25 | 0.33 | partially reproduced |
 | Delta pi_H below the explicit bound of the proof of Theorem 2.15 | all cases | 63/63 | reproduced |
 
 * **Riccati system (Proposition 3.10).** `C_gamma` and `beta_gamma` converge at 0.41-0.46 per
@@ -215,6 +293,13 @@ paths (linear rule).
   horizons; all are examples chosen in `src/config.py`.
 * **Collective investment.** Uniform `beta_i` and `alpha_i`. The pairs `(-1.5,-0.5)` and
   `(-3,-0.5)` have risk-aversion gaps 1 and 2.5; `(-1.5,-1)` and `(-3,-2.5)` cover a gap of 0.5.
+* **Factor drift of the nonlinear market.** A cubic drift term `-delta y^3` is not Lipschitz
+  with bounded derivative, as Assumptions M1(iv) and M3(ii) require. The main results use
+  `-delta y^3 / (1 + y^2)`; the cubic term is a sensitivity case.
+* **Utility for `nu = 1`.** `I_1(z) = z^(q-1) + eps` does not satisfy `I(inf) = 0` (Inada
+  condition, Definition 2.2). The main `nu = 1` utility uses `eps / (1 + z)`, which satisfies
+  Assumption T1 with `alpha = 0`. The constant form is reported separately; its optimiser
+  exists only for `x > eps B_T`, and it is the `nu = 1` case of the simulated wealth processes.
 
 ## Not reproduced
 

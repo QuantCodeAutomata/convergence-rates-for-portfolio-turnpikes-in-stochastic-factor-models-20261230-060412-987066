@@ -8,28 +8,37 @@ B_T decreasing to 0 (Assumption T2),-> 0,0.855 -> 0.212,reproduced
 "bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=1",exponent >= 1,"tail exponent 0.970, max ratio 0.0354",reproduced
 "bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=1",exponent >= 1,"tail exponent 0.980, max ratio 0.307",reproduced
 "bound: sup_x |Delta pi_H| / x (Theorem 2.17) = O(B_T^nu), nu=1",exponent >= 1,"tail exponent 0.924, max ratio 0.276",reproduced
+"bound: sup_x |Delta pi| / x (Corollary 2.18) = O(B_T^nu), nu=1",exponent >= 1,"tail exponent 0.947, max ratio 2.53",reproduced
 "fitted exponent of Delta pi_H (Theorem 2.15), nu=1, T<=50",1,1.903,not reproduced
 "fitted exponent of Delta pi_H (Theorem 2.15), nu=1, long T",1,0.97,reproduced
 "fitted exponent of Delta pi (Corollary 2.16), nu=1, T<=50",1,-0.814,not reproduced
 "fitted exponent of Delta pi (Corollary 2.16), nu=1, long T",1,0.98,reproduced
 "fitted exponent of sup_x |Delta pi_H| / x (Theorem 2.17), nu=1, T<=50",1,0.509,partially reproduced
 "fitted exponent of sup_x |Delta pi_H| / x (Theorem 2.17), nu=1, long T",1,0.924,reproduced
+"fitted exponent of sup_x |Delta pi| / x (Corollary 2.18), nu=1, T<=50",1,0.375,not reproduced
+"fitted exponent of sup_x |Delta pi| / x (Corollary 2.18), nu=1, long T",1,0.947,reproduced
 "bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=0.5",exponent >= 0.5,"tail exponent 0.621, max ratio 0.00852",reproduced
 "bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=0.5",exponent >= 0.5,"tail exponent 0.621, max ratio 0.131",reproduced
 "bound: sup_x |Delta pi_H| / x (Theorem 2.17) = O(B_T^nu), nu=0.5",exponent >= 0.5,"tail exponent 0.621, max ratio 0.0204",reproduced
+"bound: sup_x |Delta pi| / x (Corollary 2.18) = O(B_T^nu), nu=0.5",exponent >= 0.5,"tail exponent 0.621, max ratio 0.329",reproduced
 "fitted exponent of Delta pi_H (Theorem 2.15), nu=0.5, T<=50",0.5,0.504,reproduced
 "fitted exponent of Delta pi_H (Theorem 2.15), nu=0.5, long T",0.5,0.621,partially reproduced
 "fitted exponent of Delta pi (Corollary 2.16), nu=0.5, T<=50",0.5,0.521,reproduced
 "fitted exponent of Delta pi (Corollary 2.16), nu=0.5, long T",0.5,0.621,partially reproduced
 "fitted exponent of sup_x |Delta pi_H| / x (Theorem 2.17), nu=0.5, T<=50",0.5,0.334,partially reproduced
 "fitted exponent of sup_x |Delta pi_H| / x (Theorem 2.17), nu=0.5, long T",0.5,0.621,partially reproduced
+"fitted exponent of sup_x |Delta pi| / x (Corollary 2.18), nu=0.5, T<=50",0.5,0.351,partially reproduced
+"fitted exponent of sup_x |Delta pi| / x (Corollary 2.18), nu=0.5, long T",0.5,0.621,partially reproduced
 "bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=0.25",exponent >= 0.25,"tail exponent 0.333, max ratio 0.00204",reproduced
 "bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=0.25",exponent >= 0.25,"tail exponent 0.333, max ratio 0.0582",reproduced
 "bound: sup_x |Delta pi_H| / x (Theorem 2.17) = O(B_T^nu), nu=0.25",exponent >= 0.25,"tail exponent 0.330, max ratio 0.00307",reproduced
+"bound: sup_x |Delta pi| / x (Corollary 2.18) = O(B_T^nu), nu=0.25",exponent >= 0.25,"tail exponent 0.330, max ratio 0.0894",reproduced
 "fitted exponent of Delta pi_H (Theorem 2.15), nu=0.25, T<=50",0.25,0.263,reproduced
 "fitted exponent of Delta pi_H (Theorem 2.15), nu=0.25, long T",0.25,0.333,partially reproduced
 "fitted exponent of Delta pi (Corollary 2.16), nu=0.25, T<=50",0.25,0.253,reproduced
 "fitted exponent of Delta pi (Corollary 2.16), nu=0.25, long T",0.25,0.333,partially reproduced
 "fitted exponent of sup_x |Delta pi_H| / x (Theorem 2.17), nu=0.25, T<=50",0.25,0.219,partially reproduced
 "fitted exponent of sup_x |Delta pi_H| / x (Theorem 2.17), nu=0.25, long T",0.25,0.33,partially reproduced
+"fitted exponent of sup_x |Delta pi| / x (Corollary 2.18), nu=0.25, T<=50",0.25,0.21,partially reproduced
+"fitted exponent of sup_x |Delta pi| / x (Corollary 2.18), nu=0.25, long T",0.25,0.33,partially reproduced
 Delta pi_H below the explicit bound of the proof of Theorem 2.15,all cases,63/63,reproduced

@@ -129,7 +129,8 @@ feedback functions are simulated up to `T = 40` with 100,000 paths as a check.
 ## Convergence-rate estimation for excess hedging demands in a quadratic term structure model (Theorem 2.15 / Propositions 3.9-3.12)
 
 **Setup.** Model (2.10)-(2.11) with `n = m = 1`. Benchmark CRRA `p = -1`; general investors
-with `I_1(z) = z^(q-1) + eps z^alpha`, `eps = 0.5`, `nu = 1, 0.5, 0.25`. Horizons 5 to 50 with
+with `I_1(z) = z^(q-1) + eps z^alpha` for `nu = 0.5, 0.25` and
+`I_1(z) = z^(q-1) + eps / (1 + z)` for `nu = 1`, `eps = 0.5`. Horizons 5 to 50 with
 500,000 antithetic paths and step 0.02; horizons 100 to 400 from closed-form moments
 (`nu = 0.5, 0.25`) or by sampling under the forward measure with 100,000 paths (`nu = 1`).
 The Riccati system is integrated to `tau = 200`.
@@ -267,7 +268,9 @@ paths (linear rule).
 * The Pareto exponents at long horizons follow the model-specific exponent of the bounding
   term (`sharp_exponent_of_R_T` in `exp4_rates.csv`), which is larger than `nu_P`. Tail slope
   and that exponent differ by less than 0.003 for `(-3,-1)`, `(-2,-1)`, `(-1.5,-0.5)` and
-  `(-3,-0.5)`, and by 0.011-0.031 for `(-1.5,-1)`, `(-3,-2.5)` and `(-4,-2,-0.5)`.
+  `(-3,-0.5)`, and by 0.011-0.031 for `(-1.5,-1)`, `(-3,-2.5)` and `(-4,-2,-0.5)`. The
+  linear-rule cases with a risk-aversion gap of 0.5 behave the same way: 0.620 against 0.621
+  for `(-1.5,-1)` and 0.542 against 0.546 for `(-3,-2.5)`.
 * The linear rule does not have the smaller error at every horizon. The ratio of the Pareto
   error to the linear error is below one for `T <= 30` in every configuration, and exceeds one
   in all configurations from `T = 100` on (`exp4_speed_ratio.csv`).
@@ -298,8 +301,11 @@ paths (linear rule).
   `-delta y^3 / (1 + y^2)`; the cubic term is a sensitivity case.
 * **Utility for `nu = 1`.** `I_1(z) = z^(q-1) + eps` does not satisfy `I(inf) = 0` (Inada
   condition, Definition 2.2). The main `nu = 1` utility uses `eps / (1 + z)`, which satisfies
-  Assumption T1 with `alpha = 0`. The constant form is reported separately; its optimiser
-  exists only for `x > eps B_T`, and it is the `nu = 1` case of the simulated wealth processes.
+  Assumption T1 with `alpha = 0`, in both markets. In the nonlinear market the constant form
+  is reported separately; its optimiser exists only for `x > eps B_T`, and it is the `nu = 1`
+  case of the simulated wealth processes. The long-horizon myopic exponent of the main utility
+  is 1.17 and that of the constant form is 1.00 (`exp2_rates.csv`): `eps / (1 + z)` vanishes
+  for large `z`, so it can decay faster than the bound for `alpha = 0`.
 
 ## Not reproduced
 

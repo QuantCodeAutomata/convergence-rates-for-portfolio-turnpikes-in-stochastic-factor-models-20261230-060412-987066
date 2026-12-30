@@ -123,6 +123,10 @@ feedback functions are simulated up to `T = 40` with 100,000 paths as a check.
   Feynman-Kac value within 1.1% up to `T = 20` but is 6% below it at `T = 40`, because `H_T`
   is heavy-tailed (`exp2_bond.csv`). The fitted exponents therefore use the Feynman-Kac value
   of `B_T`.
+* **Accuracy of the long-horizon wealth gap.** The gaps in `exp2_long_horizons.csv` average a
+  term proportional to `H_T^(q-1-alpha)`, which is heavy-tailed at long horizons, and have no
+  standard error. The long-horizon wealth exponents (1.26, 0.92 and 0.50 for `nu = 1, 0.5,
+  0.25`) therefore carry Monte Carlo error that has not been quantified.
 * Files: `exp2_rra.csv`, `exp2_bond.csv`, `exp2_differences.csv`, `exp2_long_horizons.csv`,
   `exp2_terminal_wealth_gap.csv`, `exp2_wealth_processes.csv`, `exp2_rates.csv`,
   `exp2_sensitivity.csv`; figure `exp2_rates.png`.

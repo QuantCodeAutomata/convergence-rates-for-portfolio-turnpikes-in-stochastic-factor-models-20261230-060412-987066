@@ -71,32 +71,32 @@ feedback functions are simulated up to `T = 40` with 100,000 paths as a check.
 
 | Metric | Paper | Replication | Verdict |
 |---|---|---|---|
-| bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=1 | exponent >= 1 | tail exponent 1.173, max ratio 0.0636 | reproduced |
+| bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=1 | exponent >= 1 | tail exponent 1.173, max ratio 0.0627 | reproduced |
 | bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=1 | exponent >= 1 | tail exponent 1.132, max ratio 0.146 | reproduced |
 | bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=1 | exponent >= 1 | tail exponent 1.257, max ratio 0.197 | reproduced |
-| fitted exponent of Delta pi_M (Theorem 2.10), nu=1, T<=40 | 1 | -6.481 | not reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=1, T<=40 | 1 | -7.118 | not reproduced |
 | fitted exponent of Delta pi_M (Theorem 2.10), nu=1, long T | 1 | 1.173 | partially reproduced |
-| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=1, T<=40 | 1 | 0.764 | partially reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=1, T<=40 | 1 | 0.797 | partially reproduced |
 | fitted exponent of sup_x proportion difference (Theorem 2.12), nu=1, long T | 1 | 1.132 | partially reproduced |
-| fitted exponent of wealth difference (Theorem 2.13), nu=1, T<=40 | 1 | -3.382 | not reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=1, T<=40 | 1 | -3.706 | not reproduced |
 | fitted exponent of wealth difference (Theorem 2.13), nu=1, long T | 1 | 1.257 | partially reproduced |
 | bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=0.5 | exponent >= 0.5 | tail exponent 0.955, max ratio 0.122 | reproduced |
-| bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=0.5 | exponent >= 0.5 | tail exponent 0.954, max ratio 0.255 | reproduced |
+| bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=0.5 | exponent >= 0.5 | tail exponent 0.954, max ratio 0.249 | reproduced |
 | bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=0.5 | exponent >= 0.5 | tail exponent 0.924, max ratio 0.189 | reproduced |
-| fitted exponent of Delta pi_M (Theorem 2.10), nu=0.5, T<=40 | 0.5 | 0.717 | partially reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=0.5, T<=40 | 0.5 | 0.77 | not reproduced |
 | fitted exponent of Delta pi_M (Theorem 2.10), nu=0.5, long T | 0.5 | 0.955 | not reproduced |
-| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.5, T<=40 | 0.5 | 0.432 | partially reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.5, T<=40 | 0.5 | 0.462 | reproduced |
 | fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.5, long T | 0.5 | 0.954 | not reproduced |
-| fitted exponent of wealth difference (Theorem 2.13), nu=0.5, T<=40 | 0.5 | -1.832 | not reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=0.5, T<=40 | 0.5 | -2.015 | not reproduced |
 | fitted exponent of wealth difference (Theorem 2.13), nu=0.5, long T | 0.5 | 0.924 | not reproduced |
 | bound: Delta pi_M (Theorem 2.10) <= C B_T^nu, nu=0.25 | exponent >= 0.25 | tail exponent 0.559, max ratio 0.056 | reproduced |
 | bound: sup_x proportion difference (Theorem 2.12) <= C B_T^nu, nu=0.25 | exponent >= 0.25 | tail exponent 0.556, max ratio 0.0808 | reproduced |
 | bound: wealth difference (Theorem 2.13) <= C B_T^nu, nu=0.25 | exponent >= 0.25 | tail exponent 0.500, max ratio 0.102 | reproduced |
-| fitted exponent of Delta pi_M (Theorem 2.10), nu=0.25, T<=40 | 0.25 | 0.383 | not reproduced |
+| fitted exponent of Delta pi_M (Theorem 2.10), nu=0.25, T<=40 | 0.25 | 0.411 | not reproduced |
 | fitted exponent of Delta pi_M (Theorem 2.10), nu=0.25, long T | 0.25 | 0.559 | not reproduced |
-| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.25, T<=40 | 0.25 | 0.311 | partially reproduced |
+| fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.25, T<=40 | 0.25 | 0.334 | partially reproduced |
 | fitted exponent of sup_x proportion difference (Theorem 2.12), nu=0.25, long T | 0.25 | 0.556 | not reproduced |
-| fitted exponent of wealth difference (Theorem 2.13), nu=0.25, T<=40 | 0.25 | -2.135 | not reproduced |
+| fitted exponent of wealth difference (Theorem 2.13), nu=0.25, T<=40 | 0.25 | -2.338 | not reproduced |
 | fitted exponent of wealth difference (Theorem 2.13), nu=0.25, long T | 0.25 | 0.5 | not reproduced |
 | Delta pi_M -> 0, nu=1 | -> 0 | 0.0158 at T=2, 3.06e-06 at the longest T | reproduced |
 | Delta pi_M -> 0, nu=0.5 | -> 0 | 0.119 at T=2, 4.14e-05 at the longest T | reproduced |
@@ -121,7 +121,8 @@ feedback functions are simulated up to `T = 40` with 100,000 paths as a check.
   utility at `T = 40` (0.309 against 0.277; `exp2_wealth_processes.csv`).
 * **Assumption T2.** `B_T` falls with `T`. Plain Monte Carlo under `P` agrees with the
   Feynman-Kac value within 1.1% up to `T = 20` but is 6% below it at `T = 40`, because `H_T`
-  is heavy-tailed (`exp2_bond.csv`).
+  is heavy-tailed (`exp2_bond.csv`). The fitted exponents therefore use the Feynman-Kac value
+  of `B_T`.
 * Files: `exp2_rra.csv`, `exp2_bond.csv`, `exp2_differences.csv`, `exp2_long_horizons.csv`,
   `exp2_terminal_wealth_gap.csv`, `exp2_wealth_processes.csv`, `exp2_rates.csv`,
   `exp2_sensitivity.csv`; figure `exp2_rates.png`.
@@ -147,37 +148,37 @@ The Riccati system is integrated to `tau = 200`.
 | bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=1 | exponent >= 1 | tail exponent 0.980, max ratio 0.307 | reproduced |
 | bound: sup_x \|Delta pi_H\| / x (Theorem 2.17) = O(B_T^nu), nu=1 | exponent >= 1 | tail exponent 0.924, max ratio 0.276 | reproduced |
 | bound: sup_x \|Delta pi\| / x (Corollary 2.18) = O(B_T^nu), nu=1 | exponent >= 1 | tail exponent 0.947, max ratio 2.53 | reproduced |
-| fitted exponent of Delta pi_H (Theorem 2.15), nu=1, T<=50 | 1 | 1.903 | not reproduced |
+| fitted exponent of Delta pi_H (Theorem 2.15), nu=1, T<=50 | 1 | 1.954 | not reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=1, long T | 1 | 0.97 | reproduced |
-| fitted exponent of Delta pi (Corollary 2.16), nu=1, T<=50 | 1 | -0.814 | not reproduced |
+| fitted exponent of Delta pi (Corollary 2.16), nu=1, T<=50 | 1 | -0.837 | not reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=1, long T | 1 | 0.98 | reproduced |
-| fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=1, T<=50 | 1 | 0.509 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=1, T<=50 | 1 | 0.521 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=1, long T | 1 | 0.924 | reproduced |
-| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=1, T<=50 | 1 | 0.375 | not reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=1, T<=50 | 1 | 0.381 | not reproduced |
 | fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=1, long T | 1 | 0.947 | reproduced |
-| bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.00852 | reproduced |
+| bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.00855 | reproduced |
 | bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.131 | reproduced |
-| bound: sup_x \|Delta pi_H\| / x (Theorem 2.17) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.0204 | reproduced |
-| bound: sup_x \|Delta pi\| / x (Corollary 2.18) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.329 | reproduced |
-| fitted exponent of Delta pi_H (Theorem 2.15), nu=0.5, T<=50 | 0.5 | 0.504 | reproduced |
+| bound: sup_x \|Delta pi_H\| / x (Theorem 2.17) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.0202 | reproduced |
+| bound: sup_x \|Delta pi\| / x (Corollary 2.18) = O(B_T^nu), nu=0.5 | exponent >= 0.5 | tail exponent 0.621, max ratio 0.324 | reproduced |
+| fitted exponent of Delta pi_H (Theorem 2.15), nu=0.5, T<=50 | 0.5 | 0.513 | reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=0.5, long T | 0.5 | 0.621 | partially reproduced |
-| fitted exponent of Delta pi (Corollary 2.16), nu=0.5, T<=50 | 0.5 | 0.521 | reproduced |
+| fitted exponent of Delta pi (Corollary 2.16), nu=0.5, T<=50 | 0.5 | 0.53 | reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=0.5, long T | 0.5 | 0.621 | partially reproduced |
-| fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.5, T<=50 | 0.5 | 0.334 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.5, T<=50 | 0.5 | 0.339 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.5, long T | 0.5 | 0.621 | partially reproduced |
-| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.5, T<=50 | 0.5 | 0.351 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.5, T<=50 | 0.5 | 0.357 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.5, long T | 0.5 | 0.621 | partially reproduced |
 | bound: Delta pi_H (Theorem 2.15) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.333, max ratio 0.00204 | reproduced |
 | bound: Delta pi (Corollary 2.16) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.333, max ratio 0.0582 | reproduced |
 | bound: sup_x \|Delta pi_H\| / x (Theorem 2.17) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.330, max ratio 0.00307 | reproduced |
-| bound: sup_x \|Delta pi\| / x (Corollary 2.18) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.330, max ratio 0.0894 | reproduced |
-| fitted exponent of Delta pi_H (Theorem 2.15), nu=0.25, T<=50 | 0.25 | 0.263 | reproduced |
+| bound: sup_x \|Delta pi\| / x (Corollary 2.18) = O(B_T^nu), nu=0.25 | exponent >= 0.25 | tail exponent 0.330, max ratio 0.0887 | reproduced |
+| fitted exponent of Delta pi_H (Theorem 2.15), nu=0.25, T<=50 | 0.25 | 0.267 | reproduced |
 | fitted exponent of Delta pi_H (Theorem 2.15), nu=0.25, long T | 0.25 | 0.333 | partially reproduced |
-| fitted exponent of Delta pi (Corollary 2.16), nu=0.25, T<=50 | 0.25 | 0.253 | reproduced |
+| fitted exponent of Delta pi (Corollary 2.16), nu=0.25, T<=50 | 0.25 | 0.258 | reproduced |
 | fitted exponent of Delta pi (Corollary 2.16), nu=0.25, long T | 0.25 | 0.333 | partially reproduced |
-| fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.25, T<=50 | 0.25 | 0.219 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.25, T<=50 | 0.25 | 0.222 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi_H\| / x (Theorem 2.17), nu=0.25, long T | 0.25 | 0.33 | partially reproduced |
-| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.25, T<=50 | 0.25 | 0.21 | partially reproduced |
+| fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.25, T<=50 | 0.25 | 0.214 | partially reproduced |
 | fitted exponent of sup_x \|Delta pi\| / x (Corollary 2.18), nu=0.25, long T | 0.25 | 0.33 | partially reproduced |
 | Delta pi_H below the explicit bound of the proof of Theorem 2.15 | all cases | 63/63 | reproduced |
 
@@ -192,7 +193,7 @@ The Riccati system is integrated to `tau = 200`.
   (0.621, 0.336; see the first deviation below), which lies above `nu`. Numbers are in
   `exp3_rates.csv`, `exp3_differences.csv`, `exp3_long_horizons.csv`; figure `exp3_rates.png`.
 * **nu = 1 on short horizons.** The signed total difference changes sign between `T = 5` and
-  `T = 7.5` and the hedging difference between `T = 30` and `T = 40`, so a log-log fit over
+  `T = 10` and the hedging difference between `T = 30` and `T = 40`, so a log-log fit over
   `T <= 50` does not measure a rate. At long horizons the exponents are 0.92-0.98.
 
 ## Collective investment: comparison of turnpike convergence rates under Pareto-optimal and linear sharing rules (Theorems 2.20-2.21, Remark 2.22)
@@ -204,59 +205,59 @@ paths (linear rule).
 
 | Metric | Paper | Replication | Verdict |
 |---|---|---|---|
-| p=(-3,-1) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.5 | tail exponent 0.621, max ratio 0.232 | reproduced |
-| p=(-3,-1) pareto: fitted exponent, T<=50 | 0.5 | 0.436 | partially reproduced |
+| p=(-3,-1) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.5 | tail exponent 0.621, max ratio 0.228 | reproduced |
+| p=(-3,-1) pareto: fitted exponent, T<=50 | 0.5 | 0.443 | partially reproduced |
 | p=(-3,-1) pareto: fitted exponent, long T | 0.5 | 0.621 | partially reproduced |
-| p=(-3,-1) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 1 | tail exponent 1.106, max ratio 0.397 | reproduced |
-| p=(-3,-1) linear: fitted exponent, T<=50 | 1 | 0.933 | reproduced |
+| p=(-3,-1) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 1 | tail exponent 1.106, max ratio 0.4 | reproduced |
+| p=(-3,-1) linear: fitted exponent, T<=50 | 1 | 0.949 | reproduced |
 | p=(-3,-1) linear: fitted exponent, long T | 1 | 1.106 | partially reproduced |
 | p=(-3,-1): linear-rule exponent above Pareto-rule exponent (Remark 2.22) | nu_L > nu_P | 1.106 vs 0.621 (long T) | reproduced |
 | p=(-3,-1): Pareto error / linear error at T=400 | > 1 | 389 | reproduced |
-| p=(-2,-1) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.3333 | tail exponent 0.434, max ratio 0.137 | reproduced |
-| p=(-2,-1) pareto: fitted exponent, T<=50 | 0.3333 | 0.275 | partially reproduced |
+| p=(-2,-1) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.3333 | tail exponent 0.434, max ratio 0.136 | reproduced |
+| p=(-2,-1) pareto: fitted exponent, T<=50 | 0.3333 | 0.28 | partially reproduced |
 | p=(-2,-1) pareto: fitted exponent, long T | 0.3333 | 0.434 | partially reproduced |
 | p=(-2,-1) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 1 | tail exponent 0.978, max ratio 0.604 | reproduced |
-| p=(-2,-1) linear: fitted exponent, T<=50 | 1 | 0.593 | partially reproduced |
+| p=(-2,-1) linear: fitted exponent, T<=50 | 1 | 0.603 | partially reproduced |
 | p=(-2,-1) linear: fitted exponent, long T | 1 | 0.978 | reproduced |
 | p=(-2,-1): linear-rule exponent above Pareto-rule exponent (Remark 2.22) | nu_L > nu_P | 0.978 vs 0.434 (long T) | reproduced |
 | p=(-2,-1): Pareto error / linear error at T=400 | > 1 | 387 | reproduced |
 | p=(-1.5,-0.5) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.4 | tail exponent 0.581, max ratio 0.202 | reproduced |
-| p=(-1.5,-0.5) pareto: fitted exponent, T<=50 | 0.4 | 0.392 | reproduced |
+| p=(-1.5,-0.5) pareto: fitted exponent, T<=50 | 0.4 | 0.399 | reproduced |
 | p=(-1.5,-0.5) pareto: fitted exponent, long T | 0.4 | 0.581 | partially reproduced |
 | p=(-1.5,-0.5) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 1 | tail exponent 0.988, max ratio 0.64 | reproduced |
-| p=(-1.5,-0.5) linear: fitted exponent, T<=50 | 1 | 0.656 | partially reproduced |
+| p=(-1.5,-0.5) linear: fitted exponent, T<=50 | 1 | 0.667 | partially reproduced |
 | p=(-1.5,-0.5) linear: fitted exponent, long T | 1 | 0.988 | reproduced |
 | p=(-1.5,-0.5): linear-rule exponent above Pareto-rule exponent (Remark 2.22) | nu_L > nu_P | 0.988 vs 0.581 (long T) | reproduced |
 | p=(-1.5,-0.5): Pareto error / linear error at T=400 | > 1 | 93.1 | reproduced |
 | p=(-3,-0.5) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.625 | tail exponent 0.814, max ratio 0.375 | reproduced |
-| p=(-3,-0.5) pareto: fitted exponent, T<=50 | 0.625 | 0.629 | reproduced |
+| p=(-3,-0.5) pareto: fitted exponent, T<=50 | 0.625 | 0.641 | reproduced |
 | p=(-3,-0.5) pareto: fitted exponent, long T | 0.625 | 0.814 | partially reproduced |
 | p=(-3,-0.5) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 1 | tail exponent 1.041, max ratio 0.656 | reproduced |
-| p=(-3,-0.5) linear: fitted exponent, T<=50 | 1 | 1.038 | reproduced |
+| p=(-3,-0.5) linear: fitted exponent, T<=50 | 1 | 1.056 | reproduced |
 | p=(-3,-0.5) linear: fitted exponent, long T | 1 | 1.041 | reproduced |
 | p=(-3,-0.5): linear-rule exponent above Pareto-rule exponent (Remark 2.22) | nu_L > nu_P | 1.041 vs 0.814 (long T) | reproduced |
 | p=(-3,-0.5): Pareto error / linear error at T=400 | > 1 | 21.6 | reproduced |
 | p=(-1.5,-1) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.2 | tail exponent 0.261, max ratio 0.0758 | reproduced |
-| p=(-1.5,-1) pareto: fitted exponent, T<=50 | 0.2 | 0.156 | partially reproduced |
+| p=(-1.5,-1) pareto: fitted exponent, T<=50 | 0.2 | 0.159 | partially reproduced |
 | p=(-1.5,-1) pareto: fitted exponent, long T | 0.2 | 0.261 | partially reproduced |
 | p=(-1.5,-1) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 0.5 | tail exponent 0.620, max ratio 0.118 | reproduced |
-| p=(-1.5,-1) linear: fitted exponent, T<=50 | 0.5 | 0.327 | partially reproduced |
+| p=(-1.5,-1) linear: fitted exponent, T<=50 | 0.5 | 0.333 | partially reproduced |
 | p=(-1.5,-1) linear: fitted exponent, long T | 0.5 | 0.62 | partially reproduced |
 | p=(-1.5,-1): linear-rule exponent above Pareto-rule exponent (Remark 2.22) | nu_L > nu_P | 0.620 vs 0.261 (long T) | reproduced |
 | p=(-1.5,-1): Pareto error / linear error at T=400 | > 1 | 40.9 | reproduced |
 | p=(-3,-2.5) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.125 | tail exponent 0.121, max ratio 0.0345 | reproduced |
-| p=(-3,-2.5) pareto: fitted exponent, T<=50 | 0.125 | 0.074 | partially reproduced |
+| p=(-3,-2.5) pareto: fitted exponent, T<=50 | 0.125 | 0.075 | partially reproduced |
 | p=(-3,-2.5) pareto: fitted exponent, long T | 0.125 | 0.121 | reproduced |
 | p=(-3,-2.5) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 0.5 | tail exponent 0.542, max ratio 0.0578 | reproduced |
-| p=(-3,-2.5) linear: fitted exponent, T<=50 | 0.5 | 0.276 | partially reproduced |
+| p=(-3,-2.5) linear: fitted exponent, T<=50 | 0.5 | 0.281 | partially reproduced |
 | p=(-3,-2.5) linear: fitted exponent, long T | 0.5 | 0.542 | reproduced |
 | p=(-3,-2.5): linear-rule exponent above Pareto-rule exponent (Remark 2.22) | nu_L > nu_P | 0.542 vs 0.121 (long T) | reproduced |
 | p=(-3,-2.5): Pareto error / linear error at T=400 | > 1 | 76.5 | reproduced |
-| p=(-4,-2,-0.5) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.5 | tail exponent 0.725, max ratio 0.527 | reproduced |
-| p=(-4,-2,-0.5) pareto: fitted exponent, T<=50 | 0.5 | 0.46 | reproduced |
+| p=(-4,-2,-0.5) pareto: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.20) | exponent >= 0.5 | tail exponent 0.725, max ratio 0.528 | reproduced |
+| p=(-4,-2,-0.5) pareto: fitted exponent, T<=50 | 0.5 | 0.468 | reproduced |
 | p=(-4,-2,-0.5) pareto: fitted exponent, long T | 0.5 | 0.725 | partially reproduced |
-| p=(-4,-2,-0.5) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 1 | tail exponent 1.035, max ratio 1.15 | reproduced |
-| p=(-4,-2,-0.5) linear: fitted exponent, T<=50 | 1 | 0.646 | partially reproduced |
+| p=(-4,-2,-0.5) linear: \|pi - pi^N\| = O(B_T^nu) (Theorem 2.21) | exponent >= 1 | tail exponent 1.035, max ratio 1.12 | reproduced |
+| p=(-4,-2,-0.5) linear: fitted exponent, T<=50 | 1 | 0.656 | partially reproduced |
 | p=(-4,-2,-0.5) linear: fitted exponent, long T | 1 | 1.035 | reproduced |
 | p=(-4,-2,-0.5): linear-rule exponent above Pareto-rule exponent (Remark 2.22) | nu_L > nu_P | 1.035 vs 0.725 (long T) | reproduced |
 | p=(-4,-2,-0.5): Pareto error / linear error at T=400 | > 1 | 33.1 | reproduced |
@@ -291,7 +292,9 @@ paths (linear rule).
   Plain Monte Carlo of `E[H_T .]` degenerates there, so closed-form (or Feynman-Kac) moments
   and sampling under the `T`-forward measure are used.
 * **Numerical scheme.** The paper prescribes none. Euler-Maruyama, antithetic paths, common
-  random numbers across investors and batch-means standard errors are used.
+  random numbers across investors and batch-means standard errors are used. The regressor
+  `B_T = E[H_T]` of the rate fits is computed from the Feynman-Kac equation (nonlinear market)
+  or in closed form (quadratic market), not as the sample mean of `H_T`.
 * **Parameters.** The paper gives no parameter values, utilities beyond its assumptions, or
   horizons; all are examples chosen in `src/config.py`.
 * **Collective investment.** Uniform `beta_i` and `alpha_i`. The pairs `(-1.5,-0.5)` and

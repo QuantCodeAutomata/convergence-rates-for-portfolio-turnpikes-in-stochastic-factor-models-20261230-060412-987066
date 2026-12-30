@@ -5,6 +5,8 @@ risk-averse investor (Theorems 2.20-2.21, Remark 2.22) in the quadratic term
 structure model (2.10)-(2.11).
 """
 
+from functools import partial
+
 import numpy as np
 
 from src import config, market as markets, rates, reporting, riccati, turnpike
@@ -118,6 +120,7 @@ def differences(
         n_paths,
         config.DT,
         config.SEED,
+        partial(riccati.bond_price, y=config.QTSM_Y0),
     )
 
 

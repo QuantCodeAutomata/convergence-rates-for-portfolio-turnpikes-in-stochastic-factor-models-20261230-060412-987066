@@ -71,8 +71,15 @@ def myopic_differences(
     """Delta pi_M(T, x, y) for all investors with common random numbers."""
     utilities = {label: utility for label, (utility, _) in investors.items()}
     return turnpike.simulate_differences(
-        model, utilities, x_grid, horizons, config.FACTOR_Y0, n_paths, config.DT, config.SEED
+        model, utilities, x_grid, horizons, config.FACTOR_Y0, n_paths, config.DT, config.SEED,
+        bond_prices(model, horizons).__getitem__,
     )
+
+
+def bond_prices(model: markets.Market, horizons: tuple[float, ...]) -> dict[float, float]:
+    """B_T = E[H_T] of every horizon from the Feynman-Kac grid."""
+    values = pde.feynman_kac(model, 1.0, horizons, config.FACTOR_Y0)[0]
+    return {horizon: float(value) for horizon, value in zip(horizons, values)}
 
 
 def add_bounds(
@@ -218,6 +225,7 @@ def terminal_gap_rows(
 ) -> list[dict]:
     """E[H_T |X^1_T - X^2_T|], the supremum of Theorem 2.13, without discretised wealth."""
     benchmark = crra(config.CRRA_P)
+    bonds = bond_prices(model, horizons)
     rows = []
     for horizon, state in snapshots(
         model, config.FACTOR_Y0, horizons, n_paths, config.DT, config.SEED
@@ -227,7 +235,7 @@ def terminal_gap_rows(
         for label, (utility, _) in investors.items():
             own = wealth.terminal_wealth(utility, config.WEALTH_X, state.log_h)
             rows.append(
-                {"utility": label, "T": horizon, "x": config.WEALTH_X, "bond": float(h.mean()),
+                {"utility": label, "T": horizon, "x": config.WEALTH_X, "bond": bonds[horizon],
                  "gap": float(np.mean(h * np.abs(own - reference)))}
             )
     return rows
@@ -263,7 +271,7 @@ def rate_rows(
 ) -> list[dict]:
     """Fitted exponents of the portfolio, proportion and wealth differences.
 
-    ``slope_*`` uses the Monte Carlo horizons, ``tail_*`` the last three long
+    ``slope_*`` uses the Monte Carlo horizons, ``tail_*`` the last two long
     horizons; ``ratio_*`` is max Delta / B_T^nu on each set.
     """
     q = conjugate_exponent(config.CRRA_P)

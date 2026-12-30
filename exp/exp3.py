@@ -5,6 +5,8 @@ Riccati asymptotics (Propositions 3.9-3.10), myopic measures and moment bounds
 Corollaries 2.16, 2.18.
 """
 
+from functools import partial
+
 import numpy as np
 
 from src import config, market as markets, rates, reporting, riccati, turnpike
@@ -152,7 +154,8 @@ def hedging_differences(
     utilities = {label: utility for label, (utility, _) in investors.items()}
     x_grid = tuple(sorted(set(config.UNIFORM_X_GRID) | {config.WEALTH_X}))
     return turnpike.simulate_differences(
-        model, utilities, x_grid, horizons, config.QTSM_Y0, n_paths, config.DT, config.SEED
+        model, utilities, x_grid, horizons, config.QTSM_Y0, n_paths, config.DT, config.SEED,
+        partial(riccati.bond_price, y=config.QTSM_Y0),
     )
 
 

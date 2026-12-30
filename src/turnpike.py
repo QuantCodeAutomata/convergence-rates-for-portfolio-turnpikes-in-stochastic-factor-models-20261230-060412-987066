@@ -118,15 +118,19 @@ def simulate_differences(
     n_paths: int,
     dt: float,
     seed: int,
+    bond_of: Callable[[float], float],
 ) -> tuple[list[dict], dict[tuple[str, float], dict[str, np.ndarray]]]:
     """Monte Carlo differences for every utility, wealth level and horizon.
 
-    All horizons and investors share the same Brownian paths.
+    All horizons and investors share the same Brownian paths.  The regressor
+    B_T comes from ``bond_of``: the sample mean of the heavy-tailed H_T is
+    biased at long horizons.
 
     Returns:
         ``rows`` with keys utility, T, x, bond, the parts of :data:`PARTS`
         (signed pi^1 - pi^2) and ``se_<part>``; and per ``(utility, x)`` the
-        block values ``bond`` and the parts, shape ``(n_horizons, n_blocks)``.
+        block values ``bond`` (constant across blocks) and the parts, shape
+        ``(n_horizons, n_blocks)``.
     """
     coefficients = local_coefficients(market, y0)
     rows: list[dict] = []
@@ -134,7 +138,8 @@ def simulate_differences(
     for horizon, state in snapshots(market, y0, horizons, n_paths, dt, seed):
         h = np.exp(state.log_h)
         ids = block_indices(n_paths, config.N_BLOCKS)
-        bond_blocks = np.array([h[i].mean() for i in ids])
+        bond = bond_of(horizon)
+        bond_blocks = np.full(len(ids), bond)
         for label, utility in utilities.items():
             for x in x_grid:
                 if x <= utility.floor() * h.mean():
@@ -143,7 +148,7 @@ def simulate_differences(
                     utility, x, coefficients, state.log_h, state.sens
                 )
                 rows.append(
-                    {"utility": label, "T": horizon, "x": x, "bond": float(h.mean()), **value}
+                    {"utility": label, "T": horizon, "x": x, "bond": bond, **value}
                     | {f"se_{part}": se[part] for part in PARTS}
                 )
                 store = blocks.setdefault((label, x), {k: [] for k in ("bond", *PARTS)})

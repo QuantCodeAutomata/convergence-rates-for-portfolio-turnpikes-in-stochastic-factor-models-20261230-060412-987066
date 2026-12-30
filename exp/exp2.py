@@ -3,7 +3,7 @@
 import numpy as np
 
 from src import config, market as markets, pde, rates, reporting, turnpike, wealth
-from src.myopic import bond_forward_paths, risk_neutral_bond
+from src.myopic import myopic_measure_paths, risk_neutral_bond
 from src.simulation import snapshots
 from src.utility import (
     Utility,
@@ -119,35 +119,39 @@ def long_horizon_rows(
     return turnpike.exact_differences(utilities, x_grid, horizons, coefficients, moments_of)
 
 
-def forward_long_rows(
+def sampled_long_rows(
     model: markets.Market,
     investors: Investors,
     horizons: tuple[float, ...],
     x_grid: tuple[float, ...],
     n_paths: int,
 ) -> list[dict]:
-    """Long-horizon differences of every investor from paths under the T-forward measure."""
+    """Long-horizon differences of every investor, sampled under Q_T^(1 + alpha)."""
     benchmark = crra(config.CRRA_P)
     _, q = benchmark.leading()
     theta, _, sigma = turnpike.local_coefficients(model, config.FACTOR_Y0)
     bonds = pde.feynman_kac(model, 1.0, horizons, config.FACTOR_Y0)[0]
     moments = pde.feynman_kac(model, q, horizons, config.FACTOR_Y0)[0]
     rows = []
-    for horizon, bond, moment in zip(horizons, bonds, moments):
-        log_h = bond_forward_paths(
-            model, horizon, config.FACTOR_Y0, n_paths, config.DT, config.SEED + 4
-        )
-        for label, (utility, _) in investors.items():
-            for x in x_grid:
-                if x <= utility.floor() * bond:
+    for gamma in sorted({1.0 + alpha for _, alpha in investors.values()}):
+        gamma_moments = pde.feynman_kac(model, gamma, horizons, config.FACTOR_Y0)[0]
+        for horizon, bond, moment, gamma_moment in zip(horizons, bonds, moments, gamma_moments):
+            log_h = myopic_measure_paths(
+                model, gamma, horizon, config.FACTOR_Y0, n_paths, config.DT, config.SEED + 4
+            )
+            for label, (utility, alpha) in investors.items():
+                if 1.0 + alpha != gamma:
                     continue
-                result = turnpike.forward_weighted_differences(
-                    utility, x, theta, sigma, log_h, float(bond), float(moment)
-                )
-                rows.append(
-                    {"utility": label, "T": horizon, "x": x, "bond": float(bond)}
-                    | {"myopic": result["myopic"], "gap": result["gap"]}
-                )
+                for x in x_grid:
+                    if x <= utility.floor() * bond:
+                        continue
+                    result = turnpike.myopic_measure_differences(
+                        utility, x, theta, sigma, log_h, gamma, float(gamma_moment), float(moment)
+                    )
+                    rows.append(
+                        {"utility": label, "T": horizon, "x": x, "bond": float(bond)}
+                        | {"myopic": result["myopic"], "gap": result["gap"]}
+                    )
     return rows
 
 
@@ -424,7 +428,7 @@ def plot(rows: list[dict], long_rows: list[dict], investors: Investors) -> None:
         lines = [("Monte Carlo", bond, values, "o-")]
         if any(r["utility"] == label for r in long_rows):
             lines.append(
-                ("long horizons (forward measure)", turnpike.select(long_rows, label, x, "bond"),
+                ("long horizons (myopic measure)", turnpike.select(long_rows, label, x, "bond"),
                  np.abs(turnpike.select(long_rows, label, x, "myopic")), "s-")
             )
         anchor = values[-1] * (bond / bond[-1]) ** nu_of(alpha)
@@ -447,7 +451,7 @@ def main() -> None:
     rows, blocks = myopic_differences(model, investors, horizons, config.EXP2_N_PATHS, x_grid)
     add_bounds(rows, model, investors, horizons)
     reporting.save_table(rows, "exp2_differences")
-    long_rows = forward_long_rows(
+    long_rows = sampled_long_rows(
         model, investors, config.EXP2_LONG_HORIZONS, x_grid, config.EXP2_LONG_N_PATHS
     )
     reporting.save_table(long_rows, "exp2_long_horizons")

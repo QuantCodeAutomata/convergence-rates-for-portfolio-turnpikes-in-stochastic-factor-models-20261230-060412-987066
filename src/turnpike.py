@@ -229,43 +229,50 @@ def select(rows: list[dict], label: str, x: float, key: str) -> np.ndarray:
     return np.array([r[key] for r in chosen])
 
 
-def forward_weighted_differences(
+def myopic_measure_differences(
     utility: Utility,
     x: float,
     theta: float,
     sigma: float,
     log_h: np.ndarray,
-    bond: float,
+    gamma: float,
+    gamma_moment: float,
     benchmark_moment: float,
 ) -> dict[str, float]:
-    """Myopic and terminal-wealth differences from paths sampled under Q_T^1.
+    """Myopic and terminal-wealth differences from paths sampled under Q_T^gamma.
 
     With I1 = I2 + D the two differences are
     pi1 - pi2 = -theta/sigma E[H ((1-q) D + z D')(lam1 H)] and
     E[H |X1 - X2|] = E[H |D(lam1 H) - E[H D] H^(q-1) / E[H^q]|],
-    so neither cancels large terms.
+    so neither cancels large terms.  Since E[H F] = E[H^gamma] E^Q[H^(1-gamma) F],
+    gamma = 1 + alpha offsets the growth z^alpha of D as z -> 0.
 
     Args:
-        log_h: log H_T sampled under Q_T^1.
-        bond: B_T.
+        log_h: log H_T sampled under Q_T^gamma.
+        gamma: power of the sampling measure.
+        gamma_moment: E[H_T^gamma].
         benchmark_moment: E[H_T^q].
 
     Returns:
         Keys lam, myopic, gap.
     """
     c, q = utility.leading()
+    weight = np.exp((1.0 - gamma) * log_h)
 
     def budget(log_lam: float) -> float:
         remainder, _ = utility.remainder(log_lam + log_h)
         lead = c * np.exp((q - 1.0) * log_lam) * benchmark_moment
-        return float(lead + bond * np.mean(remainder) - x)
+        return float(lead + gamma_moment * np.mean(weight * remainder) - x)
 
     log_lam = solve_decreasing(budget, np.log(c * benchmark_moment / x) / (1.0 - q))
     remainder, z_derivative = utility.remainder(log_lam + log_h)
-    myopic = -theta / sigma * bond * np.mean((1.0 - q) * remainder + z_derivative)
-    shift = bond * np.mean(remainder) / benchmark_moment * np.exp((q - 1.0) * log_h)
+    myopic = -theta / sigma * gamma_moment * np.mean(
+        weight * ((1.0 - q) * remainder + z_derivative)
+    )
+    expected = gamma_moment * np.mean(weight * remainder)
+    residual = weight * remainder - expected / benchmark_moment * np.exp((q - gamma) * log_h)
     return {
         "lam": float(np.exp(log_lam)),
         "myopic": float(myopic),
-        "gap": float(bond * np.mean(np.abs(remainder - shift))),
+        "gap": float(gamma_moment * np.mean(np.abs(residual))),
     }

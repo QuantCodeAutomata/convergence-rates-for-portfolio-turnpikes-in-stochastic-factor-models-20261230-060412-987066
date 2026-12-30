@@ -122,3 +122,23 @@ def test_moment_bounds_stay_bounded_in_horizon() -> None:
     values = [riccati.gaussian_moments(0.5, t, 0.1) for t in (50.0, 200.0)]
     for key in values[0]:
         assert values[1][key] == pytest.approx(values[0][key], rel=1e-3)
+
+
+@pytest.mark.parametrize("alpha", [0.0, -0.25, -0.375])
+def test_myopic_measure_sampling_matches_pde_differences(alpha: float) -> None:
+    model = market.factor_market("saturated")
+    horizon, x, q = 60.0, 1.0, 0.5
+    investor = utility.two_power(-1.0, 0.5, alpha)
+    theta, a, sigma = turnpike.local_coefficients(model, 0.1)
+    exact = turnpike.exact_differences(
+        {"u": investor}, (x,), (horizon,), (theta, a, sigma),
+        lambda gammas: pde.reference_moments(model, gammas, (horizon,), 0.1),
+    )[0]
+    moment_q = pde.feynman_kac(model, q, (horizon,), 0.1)[0][0]
+    moment = pde.feynman_kac(model, 1.0 + alpha, (horizon,), 0.1)[0][0]
+    log_h = myopic.myopic_measure_paths(model, 1.0 + alpha, horizon, 0.1, 20_000, 0.02, 4)
+    sampled = turnpike.myopic_measure_differences(
+        investor, x, theta, sigma, log_h, 1.0 + alpha, float(moment), float(moment_q)
+    )
+    assert sampled["myopic"] == pytest.approx(exact["myopic"], rel=0.05)
+    assert sampled["gap"] >= 0.0

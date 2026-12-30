@@ -97,24 +97,31 @@ def risk_neutral_bond(
     return float(np.mean(np.exp(-integral)))
 
 
-def bond_forward_paths(
-    market: Market, horizon: float, y0: float, n_paths: int, dt: float, seed: int
+def myopic_measure_paths(
+    market: Market,
+    gamma: float,
+    horizon: float,
+    y0: float,
+    n_paths: int,
+    dt: float,
+    seed: int,
 ) -> np.ndarray:
-    """log H_T sampled under the T-forward measure of a general one-factor market.
+    """log H_T sampled under the myopic measure Q_T^gamma of a one-factor market.
 
-    Under Q_T^1 the Brownian motion is shifted by the kernel
-    xi = theta - a d_y log B(T - t, y), with B from the Feynman-Kac grid, so that
-    E[H_T F] = B_T E^{Q^1}[F].
+    Under Q_T^gamma (Proposition 3.9) the Brownian motion is shifted by the kernel
+    xi = gamma theta - a d_y log M_gamma(T - t, y), with M_gamma = E[H^gamma] from
+    the Feynman-Kac grid, so that E[H_T F] = M_gamma(T) E^Q[H_T^(1 - gamma) F].
     """
     y_grid = np.linspace(-config.PDE_Y_BOUND, config.PDE_Y_BOUND, config.PDE_Y_POINTS)
     steps = step_count(horizon, dt)
     gradients = np.zeros((steps + 1, y_grid.size), dtype=np.float32)
-    for k, bond in enumerate(march(market, 1.0, y_grid, dt, steps), start=1):
-        gradients[k] = np.gradient(np.log(bond), y_grid[1] - y_grid[0])
+    for k, moment in enumerate(march(market, gamma, y_grid, dt, steps), start=1):
+        gradients[k] = np.gradient(np.log(moment), y_grid[1] - y_grid[0])
 
     def kernel(t: float, y: np.ndarray) -> np.ndarray:
         remaining = steps - int(round(t / dt))
-        return market.theta(y) - market.a(y) * np.interp(y, y_grid, gradients[remaining])
+        slope = np.interp(y, y_grid, gradients[remaining])
+        return gamma * market.theta(y) - market.a(y) * slope
 
     for state in iterate_paths(market, y0, horizon, n_paths, dt, seed, kernel=kernel):
         pass

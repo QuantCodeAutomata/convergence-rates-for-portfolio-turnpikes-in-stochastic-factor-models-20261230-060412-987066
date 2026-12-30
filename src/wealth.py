@@ -73,11 +73,12 @@ def simulate_wealth(
     dt: float,
     seed: int,
 ) -> dict[str, np.ndarray]:
-    """Euler scheme for log X^i with the feedback evaluated at (T - t, X_t, Y_t).
+    """Euler scheme for the wealth of each investor with feedback at (T - t, X_t, Y_t).
 
-    All investors share the Brownian paths.  The wealth equation
-    dX = [r X + pi (mu - r)] dt + pi sigma dW is solved in log X with the
-    proportion pi / X, which keeps wealth positive.
+    All investors share the Brownian paths.  A constant term eps of I(z) is a
+    floor of eps zero-coupon bonds, F = eps M_1(T - t, Y_t), which is self-financing.
+    The wealth equation dX = [r X + pi (mu - r)] dt + pi sigma dW is solved for
+    the excess V = X - F in log V, which keeps X above the floor.
 
     Returns:
         ``wealth`` (n_utilities, n_paths) at T, ``half_wealth`` at T/2 with
@@ -86,7 +87,13 @@ def simulate_wealth(
         last utility k.
     """
     steps = step_count(horizon, dt)
-    log_x = np.full((len(utilities), n_paths), np.log(x0))
+    floors = [u.floor() for u in utilities]
+    excess = [_without_floor(u) for u in utilities]
+    start = table.moments((1.0,), horizon, np.array(y0))[0][0] if any(floors) else 0.0
+    if any(x0 <= f * start for f in floors):
+        raise ValueError("initial wealth must exceed the floor I(inf) B_T")
+    log_v = np.stack([np.full(n_paths, np.log(x0 - f * start)) for f in floors])
+    total = np.full((len(utilities), n_paths), float(x0))
     gap = np.zeros(steps + 1)
     initial_lam = np.zeros(len(utilities))
     out: dict[str, np.ndarray] = {}
@@ -97,25 +104,34 @@ def simulate_wealth(
             theta = market.theta(y)
             drift_rate, a = market.r(y), market.a(y)
             tau = horizon - previous.t
-            for i, utility in enumerate(utilities):
+            for i, utility in enumerate(excess):
                 values, slopes = table.moments(utility.gammas, tau, y)
-                wealth = np.exp(log_x[i])
+                value = np.exp(log_v[i])
                 feedback = power_feedback(
-                    utility, wealth, theta, a, market.sigma, values, slopes
+                    utility, value, theta, a, market.sigma, values, slopes
                 )
                 if k == 1:
                     initial_lam[i] = float(feedback["lam"][0])
-                fraction = feedback["total"] / wealth
-                volatility = fraction * market.sigma
-                log_x[i] += (
+                volatility = feedback["total"] / value * market.sigma
+                log_v[i] += (
                     drift_rate + volatility * theta - 0.5 * volatility**2
                 ) * dt + volatility * state.dw
-            gap[k] = np.mean(np.exp(state.log_h) * np.abs(np.exp(log_x[0]) - np.exp(log_x[-1])))
+                total[i] = np.exp(log_v[i])
+                if floors[i]:
+                    bond = table.moments((1.0,), horizon - state.t, state.y)[0][0]
+                    total[i] += floors[i] * bond
+            gap[k] = np.mean(np.exp(state.log_h) * np.abs(total[0] - total[-1]))
         if k == steps // 2:
-            out.update(half_wealth=np.exp(log_x), half_log_h=state.log_h, half_y=state.y)
+            out.update(half_wealth=total.copy(), half_log_h=state.log_h, half_y=state.y)
         previous = state
-    out.update(wealth=np.exp(log_x), log_h=previous.log_h, gap=gap, initial_lam=initial_lam)
+    out.update(wealth=total, log_h=previous.log_h, gap=gap, initial_lam=initial_lam)
     return out
+
+
+def _without_floor(utility: PowerSum) -> PowerSum:
+    """The terms of I(z) that vanish as z grows."""
+    terms = [(c, g) for c, g in zip(utility.coeffs, utility.gammas) if g < 1.0]
+    return PowerSum(tuple(c for c, _ in terms), tuple(g for _, g in terms))
 
 
 def terminal_wealth(utility: Utility, x: float, log_h: np.ndarray) -> np.ndarray:

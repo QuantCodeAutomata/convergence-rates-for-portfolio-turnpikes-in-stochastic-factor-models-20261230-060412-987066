@@ -97,3 +97,13 @@ def test_fund_feedback_approaches_least_risk_averse_investor(small_blocks: None)
     assert gaps["pareto"][1] < gaps["pareto"][0]
     assert gaps["linear"][1] < gaps["linear"][0]
     assert np.all(gaps["linear"] < gaps["pareto"])
+
+
+def test_wealth_with_floor_matches_exact_terminal_gap(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A constant term of I(z) is held as zero-coupon bonds in the wealth simulation."""
+    monkeypatch.setattr(config, "EXP2_TABLE_TAU_STEP", 0.5)
+    monkeypatch.setattr(config, "EXP2_TABLE_Y_POINTS", 25)
+    model = market.factor_market("saturated")
+    rows = exp2.wealth_process_rows(model, exp2.investors_with_literal(), (2.0,), 4000, 4000)
+    for row in rows:
+        assert row["terminal_gap_simulated"] == pytest.approx(row["terminal_gap_exact"], rel=0.05)

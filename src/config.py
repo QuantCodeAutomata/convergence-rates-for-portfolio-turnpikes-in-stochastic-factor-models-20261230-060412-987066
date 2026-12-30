@@ -59,8 +59,9 @@ EXP1_WEALTH_N_PATHS = 100_000  # paths of the wealth-process check (-); not spec
 
 # --- Experiment 2: myopic turnpike, Theorems 2.10, 2.12, 2.13 --------------
 EXP2_HORIZONS = (2.0, 5.0, 10.0, 15.0, 20.0, 30.0, 40.0)  # horizons T (years); not specified in the paper
-EXP2_LONG_HORIZONS = (60.0, 80.0, 120.0, 160.0, 200.0)  # extra horizons for the asymptotic slope (years); not specified in the paper
+EXP2_LONG_HORIZONS = (60.0, 100.0, 200.0, 400.0, 600.0)  # extra horizons for the asymptotic slope (years); not specified in the paper
 EXP2_N_PATHS = 500_000  # antithetic Monte Carlo paths per horizon (-); not specified in the paper
+EXP2_LONG_N_PATHS = 100_000  # paths of the forward-measure long horizons (-); not specified in the paper
 EXP2_RRA_X_RANGE = (10.0, 1e6)  # wealth range of the RRA fit, Proposition 2.9 (-); not specified in the paper
 EXP2_WEALTH_HORIZONS = (2.0, 5.0, 10.0, 20.0, 40.0)  # horizons of the wealth simulation (years); not specified in the paper
 EXP2_WEALTH_N_PATHS = 100_000  # paths of the wealth simulation (-); not specified in the paper
@@ -77,6 +78,7 @@ EXP3_HORIZONS = (5.0, 10.0, 15.0, 20.0, 30.0, 40.0, 50.0)  # horizons T (years);
 EXP3_LONG_HORIZONS = (100.0, 150.0, 200.0, 300.0, 400.0)  # horizons of the closed-form values (years); not specified in the paper
 EXP3_N_PATHS = 500_000  # antithetic Monte Carlo paths per horizon (-); not specified in the paper
 EXP3_MYOPIC_N_PATHS = 200_000  # paths under the myopic measures Q_T^gamma (-); not specified in the paper
+EXP3_LONG_N_PATHS = 100_000  # paths of the importance-sampled long horizons (-); not specified in the paper
 EXP3_DENSITY_HORIZON = 10.0  # horizon of the density check, Proposition 3.9 (years); not specified in the paper
 RICCATI_TAU_MAX = 200.0  # integration horizon of the Riccati system (years); not specified in the paper
 RICCATI_RTOL = 1e-11  # relative tolerance of the Riccati integration (-); not specified in the paper

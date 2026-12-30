@@ -4,6 +4,8 @@ f solves f_tau = a^2 f_yy / 2 + (b - gamma a theta) f_y - (gamma r + gamma (1 - 
 with f(0, y) = 1.
 """
 
+from collections.abc import Iterator
+
 import numpy as np
 from scipy.linalg import solve_banded
 
@@ -27,7 +29,21 @@ def feynman_kac(
     """
     if list(horizons) != sorted(set(horizons)) or horizons[0] <= 0:
         raise ValueError("horizons must be positive and strictly increasing")
+    steps = [int(round(horizon / dt)) for horizon in horizons]
     y = np.linspace(-y_bound, y_bound, points)
+    values, derivatives = [], []
+    for step, f in enumerate(march(market, gamma, y, dt, steps[-1]), start=1):
+        for _ in range(steps.count(step)):
+            values.append(np.interp(y0, y, f))
+            derivatives.append(np.interp(y0, y, np.gradient(f, y[1] - y[0])))
+    return np.array(values), np.array(derivatives)
+
+
+def march(
+    market: Market, gamma: float, y: np.ndarray, dt: float, steps: int
+) -> Iterator[np.ndarray]:
+    """Yield f(k dt, .) on the grid ``y`` for k = 1, ..., steps."""
+    points = y.size
     h = y[1] - y[0]
     theta = market.theta(y)
     diffusion = 0.5 * market.a(y) ** 2 / h**2
@@ -48,17 +64,12 @@ def feynman_kac(
     banded[2, :-1] = -0.5 * dt * lower[1:]
 
     f = np.ones(points)
-    values, derivatives, step = [], [], 0
-    for horizon in horizons:
-        while step < int(round(horizon / dt)):
-            rhs = (1.0 + 0.5 * dt * diagonal) * f
-            rhs[:-1] += 0.5 * dt * upper[:-1] * f[1:]
-            rhs[1:] += 0.5 * dt * lower[1:] * f[:-1]
-            f = solve_banded((1, 1), banded, rhs)
-            step += 1
-        values.append(np.interp(y0, y, f))
-        derivatives.append(np.interp(y0, y, np.gradient(f, h)))
-    return np.array(values), np.array(derivatives)
+    for _ in range(steps):
+        rhs = (1.0 + 0.5 * dt * diagonal) * f
+        rhs[:-1] += 0.5 * dt * upper[:-1] * f[1:]
+        rhs[1:] += 0.5 * dt * lower[1:] * f[:-1]
+        f = solve_banded((1, 1), banded, rhs, check_finite=False)
+        yield f
 
 
 def reference_moments(

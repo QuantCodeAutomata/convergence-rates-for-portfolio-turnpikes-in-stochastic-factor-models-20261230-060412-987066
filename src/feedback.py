@@ -237,3 +237,47 @@ def estimate_feedback(
     moments, slopes = path_moments(utility.gammas, log_h, sens, bond_price)
     result = power_feedback(utility, x, theta, a, sigma, moments, slopes)
     return {key: float(value) for key, value in result.items()}
+
+
+def direct_feedback(
+    utility: Utility,
+    x: float,
+    theta: float,
+    a: float,
+    sigma: float,
+    log_h: np.ndarray,
+    sens: np.ndarray,
+    budget_log_h: np.ndarray | None = None,
+) -> dict[str, float]:
+    """Proposition 2.7 written literally with I and z I'(z) on every path.
+
+    Args:
+        budget_log_h: paths on which x = E[H I(lam H)] is solved; the pricing
+            paths ``log_h`` if omitted.
+
+    Returns:
+        ``lam``, ``myopic``, ``hedging``, ``total`` and ``budget_on_pricing``,
+        the value of E[H I(lam H)] on the pricing paths.
+    """
+    if x <= 0:
+        raise ValueError("wealth must be positive")
+    budget = log_h if budget_log_h is None else budget_log_h
+
+    def gap(log_lam: float) -> float:
+        return float(np.mean(np.exp(budget) * utility.inverse(log_lam + budget)) - x)
+
+    c, q = utility.leading()
+    start = np.log(c * np.mean(np.exp(q * budget)) / x) / (1.0 - q)
+    log_lam = solve_decreasing(gap, start)
+    h = np.exp(log_h)
+    wealth_value = utility.inverse(log_lam + log_h)
+    z_derivative = utility.z_dinverse(log_lam + log_h)
+    myopic = -theta / sigma * float(np.mean(h * z_derivative))
+    hedging = a / sigma * float(np.mean(-h * sens * (wealth_value + z_derivative)))
+    return {
+        "lam": float(np.exp(log_lam)),
+        "myopic": myopic,
+        "hedging": hedging,
+        "total": myopic + hedging,
+        "budget_on_pricing": float(np.mean(h * wealth_value)),
+    }

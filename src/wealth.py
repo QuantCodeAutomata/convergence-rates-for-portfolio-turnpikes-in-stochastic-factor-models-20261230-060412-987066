@@ -4,10 +4,10 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from src.feedback import multiplier, path_moments, power_feedback
+from src.feedback import path_moments, power_feedback, solve_decreasing
 from src.market import Market
 from src.simulation import iterate_paths, snapshots, step_count
-from src.utility import PowerSum
+from src.utility import PowerSum, Utility
 
 
 @dataclass
@@ -116,3 +116,17 @@ def simulate_wealth(
         previous = state
     out.update(wealth=np.exp(log_x), log_h=previous.log_h, gap=gap, initial_lam=initial_lam)
     return out
+
+
+def terminal_wealth(utility: Utility, x: float, log_h: np.ndarray) -> np.ndarray:
+    """Optimal terminal wealth I(lam H_T), lam fitted to the budget on the same paths."""
+    c, q = utility.leading()
+    bench = float(np.mean(np.exp(q * log_h)))
+
+    def gap(log_lam: float) -> float:
+        remainder, _ = utility.remainder(log_lam + log_h)
+        lead = c * np.exp((q - 1.0) * log_lam) * bench
+        return float(lead + np.mean(np.exp(log_h) * remainder) - x)
+
+    log_lam = solve_decreasing(gap, np.log(c * bench / x) / (1.0 - q))
+    return utility.inverse(log_lam + log_h)

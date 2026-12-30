@@ -35,6 +35,19 @@ def tail_slope(bond: np.ndarray, difference: np.ndarray) -> float:
     return loglog_slope(bond[-2:], np.abs(difference[-2:]))[0]
 
 
+def fit_rate(
+    bond: np.ndarray,
+    difference: np.ndarray,
+    bond_blocks: np.ndarray | None = None,
+    difference_blocks: np.ndarray | None = None,
+) -> tuple[float, float]:
+    """OLS rate and its standard error (path blocks if given, else regression)."""
+    slope, stderr = loglog_slope(bond, difference)
+    if bond_blocks is not None:
+        stderr = block_slope(bond_blocks, difference_blocks)
+    return slope, stderr
+
+
 def sharp_exponent(yield_exponent: Callable[[float], float], q: float, alpha: float) -> float:
     """Exact rate of lam^alpha E[H^(1+alpha)] in units of log B_T.
 
@@ -55,3 +68,43 @@ def verdict(value: float, reference: float) -> str:
     if gap <= 0.10:
         return "reproduced"
     return "not reproduced" if gap > 0.50 else "partially reproduced"
+
+
+def zero_verdict(value: float, tolerance: float) -> str:
+    """Verdict of a quantity that is zero in theory, against its noise or rounding level."""
+    gap = abs(value)
+    if gap <= tolerance:
+        return "reproduced"
+    return "partially reproduced" if gap <= 2.0 * tolerance else "not reproduced"
+
+
+def claim_verdict(holds: list[bool]) -> str:
+    """Verdict of a qualitative statement checked over several cases."""
+    if not holds:
+        raise ValueError("no cases to judge")
+    if all(holds):
+        return "reproduced"
+    return "partially reproduced" if 2 * sum(holds) > len(holds) else "not reproduced"
+
+
+def metric_row(metric: str, paper: str, value: float | str, verdict_text: str) -> dict:
+    """One line of an experiment summary table."""
+    return {"metric": metric, "paper": paper, "replication": value, "verdict": verdict_text}
+
+
+def bound_verdict(tail: float, exponent: float) -> str:
+    """Verdict of Delta = O(B_T^exponent): the fitted tail exponent must not fall short.
+
+    Delta / B_T^exponent stays bounded as B_T -> 0 exactly when the asymptotic
+    exponent of Delta is at least ``exponent``; faster decay satisfies the bound.
+    """
+    if not np.isfinite(tail):
+        raise ValueError("tail exponent is not finite")
+    if tail >= 0.9 * exponent:
+        return "reproduced"
+    return "partially reproduced" if tail >= 0.5 * exponent else "not reproduced"
+
+
+def max_ratio(bond: np.ndarray, difference: np.ndarray, exponent: float) -> float:
+    """max over the horizons of Delta / B_T^exponent, the empirical constant of the bound."""
+    return float(np.max(np.abs(difference) / np.asarray(bond) ** exponent))

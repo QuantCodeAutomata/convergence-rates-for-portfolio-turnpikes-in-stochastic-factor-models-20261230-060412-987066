@@ -61,6 +61,10 @@ class PowerSum:
             for c, g in zip(self.coeffs, self.gammas)
         )
 
+    def floor(self) -> float:
+        """I(inf): wealth levels x <= I(inf) E[H] have no optimiser (Inada condition)."""
+        return sum(c for c, g in zip(self.coeffs, self.gammas) if g == 1.0)
+
     def leading(self) -> tuple[float, float]:
         """(c, q) of the term c z^(q-1) that dominates as z -> 0."""
         q = min(self.gammas)
@@ -84,6 +88,10 @@ class ShiftedPower:
 
     q: float
     eps: float
+
+    def floor(self) -> float:
+        """I(inf) = 0."""
+        return 0.0
 
     def inverse(self, log_z: np.ndarray) -> np.ndarray:
         """I(z)."""
@@ -116,6 +124,10 @@ class LinearSharing:
     exponents: tuple[float, ...]
     weights: tuple[float, ...]
 
+    def floor(self) -> float:
+        """I(inf) = 0."""
+        return 0.0
+
     @classmethod
     def from_shares(
         cls, exponents: tuple[float, ...], betas: tuple[float, ...], alphas: tuple[float, ...]
@@ -142,6 +154,15 @@ class LinearSharing:
         top = np.max(terms, axis=0)
         shares = [np.exp(t - top) for t in terms]
         return sum((1.0 - p) * s for p, s in zip(self.exponents, shares)) / sum(shares)
+
+    def rra_excess(self, x: np.ndarray) -> np.ndarray:
+        """RRA(x) - (1 - p_N) without cancellation: sum (p_N - p_i) w_i x^p_i / sum w_i x^p_i."""
+        log_x = np.log(np.atleast_1d(np.asarray(x, dtype=float)))
+        top = self.exponents[-1]
+        terms = np.stack([np.log(w) + (p - top) * log_x for p, w in zip(self.exponents, self.weights)])
+        share = np.exp(terms - terms.max(axis=0))
+        gaps = np.array([top - p for p in self.exponents])
+        return gaps @ share / share.sum(axis=0)
 
     def inverse_and_z_dinverse(self, log_z: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """I(z) and z I'(z) = -I(z) / RRA(I(z)) from one Newton inversion."""
@@ -247,3 +268,32 @@ def relative_risk_aversion(utility: Utility, x: float) -> float:
     """RRA(x) = -I(z) / (z I'(z)) at z = U'(x)."""
     log_z = np.log(marginal_utility(utility, x))
     return float(np.squeeze(-utility.inverse(np.array(log_z)) / utility.z_dinverse(np.array(log_z))))
+
+
+def turnpike_investors(
+    p: float, eps: float, fractions: tuple[float, ...]
+) -> dict[str, tuple[Utility, float]]:
+    """Investors 1 of Assumption T1 with alpha = fraction (q - 1), as label -> (utility, alpha).
+
+    alpha = 0 uses the Inada-consistent perturbation :class:`ShiftedPower`.
+    """
+    q = conjugate_exponent(p)
+    investors: dict[str, tuple[Utility, float]] = {}
+    for fraction in fractions:
+        alpha = fraction * (q - 1.0) + 0.0
+        label = f"nu={t1_exponent(q, alpha):g}"
+        utility = ShiftedPower(q, eps) if alpha == 0 else two_power(p, eps, alpha)
+        investors[label] = (utility, alpha)
+    return investors
+
+
+def assumption_t1_constants(
+    utility: Utility, alpha: float, log_z: np.ndarray
+) -> tuple[float, float]:
+    """Smallest K of both inequalities of Assumption T1 on a grid of log z."""
+    remainder, z_derivative = utility.remainder(log_z)
+    envelope = 1.0 + np.exp(alpha * log_z)
+    return (
+        float(np.max(np.abs(remainder) / envelope)),
+        float(np.max(np.abs(z_derivative) / envelope)),
+    )

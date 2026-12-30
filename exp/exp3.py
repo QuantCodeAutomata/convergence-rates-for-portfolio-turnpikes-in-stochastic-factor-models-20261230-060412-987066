@@ -2,7 +2,7 @@
 
 Riccati asymptotics (Propositions 3.9-3.10), myopic measures and moment bounds
 (Propositions 3.11-3.12) and the convergence rates of Theorems 2.15, 2.17 and
-Corollary 2.16.
+Corollaries 2.16, 2.18.
 """
 
 import numpy as np
@@ -17,6 +17,7 @@ PART_NAMES = {
     "hedging": "Delta pi_H (Theorem 2.15)",
     "total": "Delta pi (Corollary 2.16)",
     "sup_hedging": "sup_x |Delta pi_H| / x (Theorem 2.17)",
+    "sup_total": "sup_x |Delta pi| / x (Corollary 2.18)",
 }
 
 
@@ -203,18 +204,23 @@ def add_bounds(rows: list[dict], model: markets.Market, investors: Investors) ->
         )
 
 
+def sup_proportion(rows: list[dict], label: str, part: str) -> np.ndarray:
+    """sup over the wealth grid of |Delta part| / x, ordered by T."""
+    return np.max(
+        [np.abs(turnpike.select(rows, label, v, part)) / v for v in config.UNIFORM_X_GRID],
+        axis=0,
+    )
+
+
 def series_of(rows: list[dict], label: str) -> dict[str, np.ndarray]:
-    """|Delta pi_H|, |Delta pi| at WEALTH_X and the sup of |Delta pi_H| / x, ordered by T."""
+    """|Delta pi_H|, |Delta pi| at WEALTH_X and their proportion suprema, ordered by T."""
     x = config.WEALTH_X
     return {
         "bond": turnpike.select(rows, label, x, "bond"),
         "hedging": np.abs(turnpike.select(rows, label, x, "hedging")),
         "total": np.abs(turnpike.select(rows, label, x, "total")),
-        "sup_hedging": np.max(
-            [np.abs(turnpike.select(rows, label, v, "hedging")) / v
-             for v in config.UNIFORM_X_GRID],
-            axis=0,
-        ),
+        "sup_hedging": sup_proportion(rows, label, "hedging"),
+        "sup_total": sup_proportion(rows, label, "total"),
     }
 
 
@@ -234,9 +240,10 @@ def rate_rows(
             "sharp_exponent_of_R_T": rates.sharp_exponent(riccati.yield_exponent, q, alpha),
         }
         for part in PART_NAMES:
-            if part == "sup_hedging":
+            if part.startswith("sup_"):
+                component = part.removeprefix("sup_")
                 per_block = np.max(
-                    [np.abs(blocks[(label, v)]["hedging"]) / v for v in config.UNIFORM_X_GRID],
+                    [np.abs(blocks[(label, v)][component]) / v for v in config.UNIFORM_X_GRID],
                     axis=0,
                 )
             else:

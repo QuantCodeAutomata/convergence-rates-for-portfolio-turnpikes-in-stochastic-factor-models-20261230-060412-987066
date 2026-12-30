@@ -32,7 +32,7 @@ python -m pytest                        # all tests
 python -m pytest -m "not market_data"   # same set: no test needs market data
 python -m exp.exp1                      # flow representation (Theorem 2.5, Proposition 2.7)
 python -m exp.exp2                      # myopic turnpike, factor market (Theorems 2.10-2.13)
-python -m exp.exp3                      # quadratic model (Theorems 2.15, 2.17, Propositions 3.9-3.12)
+python -m exp.exp3                      # quadratic model (Theorems 2.15, 2.17, Corollaries 2.16, 2.18, Propositions 3.9-3.12)
 python -m exp.exp4                      # collective investment (Theorems 2.20-2.21)
 bash reproduce.sh                       # tests and all experiments
 ```

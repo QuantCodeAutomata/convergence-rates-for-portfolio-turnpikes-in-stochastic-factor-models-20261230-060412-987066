@@ -15,7 +15,7 @@ simulation on example markets and utilities that satisfy its assumptions. All da
 |---|---|---|
 | `exp.exp1` | Monte Carlo feedback functions against log, Black-Scholes CRRA and Feynman-Kac references; optimal wealth replication | Theorem 2.5, Proposition 2.7, Remark 2.6(ii) |
 | `exp.exp2` | Rate of the myopic-portfolio turnpike in a nonlinear one-factor market | Proposition 2.9, Theorems 2.10, 2.12, 2.13 |
-| `exp.exp3` | Riccati asymptotics, myopic measures and hedging-demand turnpike in a quadratic term structure model | Theorems 2.15, 2.17, Corollary 2.16, Propositions 3.9-3.12 |
+| `exp.exp3` | Riccati asymptotics, myopic measures and hedging-demand turnpike in a quadratic term structure model | Theorems 2.15, 2.17, Corollaries 2.16, 2.18, Propositions 3.9-3.12 |
 | `exp.exp4` | Collective investment under Pareto-optimal and linear sharing rules | Theorems 2.20, 2.21, Remark 2.22 |
 
 Findings, deviations and items not reproduced are in [results/RESULTS.md](results/RESULTS.md).

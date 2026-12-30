@@ -273,7 +273,8 @@ paths (linear rule).
   linear-rule cases with a risk-aversion gap of 0.5 behave the same way: 0.620 against 0.621
   for `(-1.5,-1)` and 0.542 against 0.546 for `(-3,-2.5)`.
 * The linear rule does not have the smaller error at every horizon. The ratio of the Pareto
-  error to the linear error is below one for `T <= 30` in every configuration, and exceeds one
+  error to the linear error for the total difference is below one for `T <= 30` in every
+  configuration (the myopic part reaches 1.002 at `T = 30` in one), and both ratios exceed one
   in all configurations from `T = 100` on (`exp4_speed_ratio.csv`).
 * Files: `exp4_differences.csv`, `exp4_long_horizons.csv`, `exp4_rra.csv`,
   `exp4_pareto_t1.csv`; figure `exp4_rates.png`.

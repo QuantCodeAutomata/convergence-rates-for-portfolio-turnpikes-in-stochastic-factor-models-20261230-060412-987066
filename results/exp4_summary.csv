@@ -1,0 +1,59 @@
+metric,paper,replication,verdict
+"p=(-3,-1) pareto: |pi - pi^N| = O(B_T^nu) (Theorem 2.20)",exponent >= 0.5,"tail exponent 0.621, max ratio 0.232",reproduced
+"p=(-3,-1) pareto: fitted exponent, T<=50",0.5,0.436,partially reproduced
+"p=(-3,-1) pareto: fitted exponent, long T",0.5,0.621,partially reproduced
+"p=(-3,-1) linear: |pi - pi^N| = O(B_T^nu) (Theorem 2.21)",exponent >= 1,"tail exponent 1.106, max ratio 0.397",reproduced
+"p=(-3,-1) linear: fitted exponent, T<=50",1,0.933,reproduced
+"p=(-3,-1) linear: fitted exponent, long T",1,1.106,partially reproduced
+"p=(-3,-1): linear-rule exponent above Pareto-rule exponent (Remark 2.22)",nu_L > nu_P,1.106 vs 0.621 (long T),reproduced
+"p=(-3,-1): Pareto error / linear error at T=400",> 1,389,reproduced
+"p=(-2,-1) pareto: |pi - pi^N| = O(B_T^nu) (Theorem 2.20)",exponent >= 0.3333,"tail exponent 0.434, max ratio 0.137",reproduced
+"p=(-2,-1) pareto: fitted exponent, T<=50",0.3333,0.275,partially reproduced
+"p=(-2,-1) pareto: fitted exponent, long T",0.3333,0.434,partially reproduced
+"p=(-2,-1) linear: |pi - pi^N| = O(B_T^nu) (Theorem 2.21)",exponent >= 1,"tail exponent 0.978, max ratio 0.604",reproduced
+"p=(-2,-1) linear: fitted exponent, T<=50",1,0.593,partially reproduced
+"p=(-2,-1) linear: fitted exponent, long T",1,0.978,reproduced
+"p=(-2,-1): linear-rule exponent above Pareto-rule exponent (Remark 2.22)",nu_L > nu_P,0.978 vs 0.434 (long T),reproduced
+"p=(-2,-1): Pareto error / linear error at T=400",> 1,387,reproduced
+"p=(-1.5,-0.5) pareto: |pi - pi^N| = O(B_T^nu) (Theorem 2.20)",exponent >= 0.4,"tail exponent 0.581, max ratio 0.202",reproduced
+"p=(-1.5,-0.5) pareto: fitted exponent, T<=50",0.4,0.392,reproduced
+"p=(-1.5,-0.5) pareto: fitted exponent, long T",0.4,0.581,partially reproduced
+"p=(-1.5,-0.5) linear: |pi - pi^N| = O(B_T^nu) (Theorem 2.21)",exponent >= 1,"tail exponent 0.988, max ratio 0.64",reproduced
+"p=(-1.5,-0.5) linear: fitted exponent, T<=50",1,0.656,partially reproduced
+"p=(-1.5,-0.5) linear: fitted exponent, long T",1,0.988,reproduced
+"p=(-1.5,-0.5): linear-rule exponent above Pareto-rule exponent (Remark 2.22)",nu_L > nu_P,0.988 vs 0.581 (long T),reproduced
+"p=(-1.5,-0.5): Pareto error / linear error at T=400",> 1,93.1,reproduced
+"p=(-3,-0.5) pareto: |pi - pi^N| = O(B_T^nu) (Theorem 2.20)",exponent >= 0.625,"tail exponent 0.814, max ratio 0.375",reproduced
+"p=(-3,-0.5) pareto: fitted exponent, T<=50",0.625,0.629,reproduced
+"p=(-3,-0.5) pareto: fitted exponent, long T",0.625,0.814,partially reproduced
+"p=(-3,-0.5) linear: |pi - pi^N| = O(B_T^nu) (Theorem 2.21)",exponent >= 1,"tail exponent 1.041, max ratio 0.656",reproduced
+"p=(-3,-0.5) linear: fitted exponent, T<=50",1,1.038,reproduced
+"p=(-3,-0.5) linear: fitted exponent, long T",1,1.041,reproduced
+"p=(-3,-0.5): linear-rule exponent above Pareto-rule exponent (Remark 2.22)",nu_L > nu_P,1.041 vs 0.814 (long T),reproduced
+"p=(-3,-0.5): Pareto error / linear error at T=400",> 1,21.6,reproduced
+"p=(-1.5,-1) pareto: |pi - pi^N| = O(B_T^nu) (Theorem 2.20)",exponent >= 0.2,"tail exponent 0.261, max ratio 0.0758",reproduced
+"p=(-1.5,-1) pareto: fitted exponent, T<=50",0.2,0.156,partially reproduced
+"p=(-1.5,-1) pareto: fitted exponent, long T",0.2,0.261,partially reproduced
+"p=(-1.5,-1) linear: |pi - pi^N| = O(B_T^nu) (Theorem 2.21)",exponent >= 0.5,"tail exponent 0.620, max ratio 0.118",reproduced
+"p=(-1.5,-1) linear: fitted exponent, T<=50",0.5,0.327,partially reproduced
+"p=(-1.5,-1) linear: fitted exponent, long T",0.5,0.62,partially reproduced
+"p=(-1.5,-1): linear-rule exponent above Pareto-rule exponent (Remark 2.22)",nu_L > nu_P,0.620 vs 0.261 (long T),reproduced
+"p=(-1.5,-1): Pareto error / linear error at T=400",> 1,40.9,reproduced
+"p=(-3,-2.5) pareto: |pi - pi^N| = O(B_T^nu) (Theorem 2.20)",exponent >= 0.125,"tail exponent 0.121, max ratio 0.0345",reproduced
+"p=(-3,-2.5) pareto: fitted exponent, T<=50",0.125,0.074,partially reproduced
+"p=(-3,-2.5) pareto: fitted exponent, long T",0.125,0.121,reproduced
+"p=(-3,-2.5) linear: |pi - pi^N| = O(B_T^nu) (Theorem 2.21)",exponent >= 0.5,"tail exponent 0.542, max ratio 0.0578",reproduced
+"p=(-3,-2.5) linear: fitted exponent, T<=50",0.5,0.276,partially reproduced
+"p=(-3,-2.5) linear: fitted exponent, long T",0.5,0.542,reproduced
+"p=(-3,-2.5): linear-rule exponent above Pareto-rule exponent (Remark 2.22)",nu_L > nu_P,0.542 vs 0.121 (long T),reproduced
+"p=(-3,-2.5): Pareto error / linear error at T=400",> 1,76.5,reproduced
+"p=(-4,-2,-0.5) pareto: |pi - pi^N| = O(B_T^nu) (Theorem 2.20)",exponent >= 0.5,"tail exponent 0.725, max ratio 0.527",reproduced
+"p=(-4,-2,-0.5) pareto: fitted exponent, T<=50",0.5,0.46,reproduced
+"p=(-4,-2,-0.5) pareto: fitted exponent, long T",0.5,0.725,partially reproduced
+"p=(-4,-2,-0.5) linear: |pi - pi^N| = O(B_T^nu) (Theorem 2.21)",exponent >= 1,"tail exponent 1.035, max ratio 1.15",reproduced
+"p=(-4,-2,-0.5) linear: fitted exponent, T<=50",1,0.646,partially reproduced
+"p=(-4,-2,-0.5) linear: fitted exponent, long T",1,1.035,reproduced
+"p=(-4,-2,-0.5): linear-rule exponent above Pareto-rule exponent (Remark 2.22)",nu_L > nu_P,1.035 vs 0.725 (long T),reproduced
+"p=(-4,-2,-0.5): Pareto error / linear error at T=400",> 1,33.1,reproduced
+"RRA excess / leading term at x=1e+08, worst configuration",1,0.9999,reproduced
+Assumption T1 for the Pareto aggregate with alpha = q_{N-1} - 1,finite K,max K 0.93,reproduced

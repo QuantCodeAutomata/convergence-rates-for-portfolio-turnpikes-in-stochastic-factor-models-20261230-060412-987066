@@ -1,0 +1,25 @@
+metric,paper,replication,verdict
+"log utility, factor market: max |pi^H| / |pi| (Remark 2.6(ii))",0,1.4988011e-13,reproduced
+"log utility, factor market: max relative error of pi^M against theta x / sigma",0,3.3710408e-14,reproduced
+Black-Scholes p=-1: max relative error of pi^M against theta x / (sigma (1-p)),0,0.00012505355,reproduced
+Black-Scholes p=-1: max |pi^H| / |pi|,0,0,reproduced
+"factor market p=-1: max error of pi myopic against Feynman-Kac, relative to |pi|",0,0.00090551844,reproduced
+"factor market p=-1: max error of pi hedging against Feynman-Kac, relative to |pi|",0,0.00099727111,reproduced
+"factor market p=-1: max error of pi against Feynman-Kac, relative to |pi|",0,0.0013938599,reproduced
+Black-Scholes p=-3: max relative error of pi^M against theta x / (sigma (1-p)),0,0.00021169526,reproduced
+Black-Scholes p=-3: max |pi^H| / |pi|,0,0,reproduced
+"factor market p=-3: max error of pi myopic against Feynman-Kac, relative to |pi|",0,0.005887436,reproduced
+"factor market p=-3: max error of pi hedging against Feynman-Kac, relative to |pi|",0,0.008204055,reproduced
+"factor market p=-3: max error of pi against Feynman-Kac, relative to |pi|",0,0.0087782749,reproduced
+budget equation on independent paths: max relative error,0,0.0061704006,reproduced
+budget equation: share of cases inside the 95% interval,0.95,1,reproduced
+grad_y H = -H L against central differences: max relative RMS gap,0,3.8618488e-07,reproduced
+wealth process p=0: |E[H_T X_T] / x - 1|,0,0,reproduced
+wealth process p=0: mean |X_T / I(lam H_T) - 1|,0,3.2667418e-14,reproduced
+wealth process p=0: mean |X_(T/2) / martingale value - 1|,0,3.4057684e-13,reproduced
+wealth process p=-1: |E[H_T X_T] / x - 1|,0,0.00057152926,reproduced
+wealth process p=-1: mean |X_T / I(lam H_T) - 1|,0,0.00068238552,reproduced
+wealth process p=-1: mean |X_(T/2) / martingale value - 1|,0,0.00041937238,reproduced
+wealth process p=-3: |E[H_T X_T] / x - 1|,0,0.0017987998,reproduced
+wealth process p=-3: mean |X_T / I(lam H_T) - 1|,0,0.0016944966,reproduced
+wealth process p=-3: mean |X_(T/2) / martingale value - 1|,0,0.00059206205,reproduced
